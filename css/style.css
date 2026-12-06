@@ -1538,8 +1538,8 @@ h6 {
   right: 24px;
   width: 52px;
   height: 52px;
-  background: var(--gold);
-  color: #090909;
+  background: #25d366;
+  color: #ffffff;
   border-radius: var(--radius-full);
   display: flex;
   align-items: center;
@@ -1547,8 +1547,8 @@ h6 {
   text-decoration: none;
   transition: var(--transition);
   z-index: 1000;
-  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.35);
-  border: 2px solid rgba(212, 175, 55, 0.5);
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.15);
 }
 
 .whatsapp-float::before {
@@ -1557,7 +1557,7 @@ h6 {
   inset: -4px;
   border-radius: var(--radius-full);
   background: transparent;
-  border: 2px solid rgba(212, 175, 55, 0.35);
+  border: 2px solid rgba(37, 211, 102, 0.35);
   animation: pulse-ring 2s ease-out infinite;
 }
 
@@ -1580,10 +1580,10 @@ h6 {
 
 .whatsapp-float:hover {
   transform: scale(1.1);
-  background: var(--gold-hover);
-  color: #090909;
-  box-shadow: 0 8px 30px rgba(212, 175, 55, 0.5);
-  border-color: var(--gold);
+  background: #20b859;
+  color: #ffffff;
+  box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 .whatsapp-float:hover i {
