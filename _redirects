@@ -5,3 +5,6 @@
 
 # Trailing slash cleanup for success page
 /success/  /success  301
+
+# SPA fallback — serve index.html for any non-existent path
+/*  /index.html  200

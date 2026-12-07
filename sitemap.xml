@@ -5,17 +5,9 @@
   <!-- Homepage - Highest Priority -->
   <url>
     <loc>https://ocenisaac.com/</loc>
-    <lastmod>2026-10-11</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-  </url>
-
-  <!-- Success Page (Noindex) -->
-  <url>
-    <loc>https://ocenisaac.com/success</loc>
-    <lastmod>2026-10-11</lastmod>
-    <changefreq>never</changefreq>
-    <priority>0.1</priority>
   </url>
 
 </urlset>

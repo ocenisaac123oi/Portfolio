@@ -61,6 +61,7 @@ Disallow: /
 # Block sensitive directories
 # ============================================
 
+User-agent: *
 Disallow: /admin/
 Disallow: /wp-admin/
 Disallow: /cgi-bin/
