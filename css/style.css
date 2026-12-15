@@ -3,8 +3,6 @@
   --text-dark: #f8fafc;
   --text-body: #aab3c2;
   --text-muted: #94a3b8;
-  --brand-blue: #38bdf8;
-  --brand-blue-hover: #7dd3fc;
   --btn-primary: #38bdf8;
   --btn-primary-hover: #7dd3fc;
   --bg-main: #0b0f19;
@@ -20,16 +18,11 @@
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.5);
   --shadow-lg: 0 16px 60px rgba(0, 0, 0, 0.6);
-  --status-online: #10b981;
   --spacing-xs: 4px;
   --spacing-sm: 8px;
   --gold: #38bdf8;
   --gold-hover: #7dd3fc;
-  --gold-dark: #0284c7;
-  --gold-glow: 0 0 16px rgba(56, 189, 248, 0.15);
-  --border-subtle: 1px solid rgba(56, 189, 248, 0.15);
   --border-card: 1px solid #1e293b;
-  --border-glow: 1px solid rgba(56, 189, 248, 0.35);
 }
 
 * {
@@ -95,6 +88,10 @@ h6 {
   padding: 0 1rem;
   margin: 0 auto;
 }
+
+/* =========================================
+   NAVBAR
+========================================= */
 
 .navbar {
   position: fixed !important;
@@ -205,7 +202,6 @@ h6 {
 
 .navbar-toggler:focus {
   box-shadow: none;
-  outline: none;
 }
 
 .navbar-toggler i {
@@ -229,6 +225,10 @@ h6 {
 .navbar-toggler[aria-expanded="true"] .toggler-close {
   display: inline-block;
 }
+
+/* =========================================
+   HERO
+========================================= */
 
 #home {
   min-height: calc(100vh - 72px);
@@ -266,55 +266,31 @@ h6 {
   margin-bottom: 1.35rem !important;
 }
 
-.hero-stats {
-  margin-bottom: 1.35rem !important;
-  gap: 1.25rem !important;
-  flex-wrap: wrap;
-}
-
-.hero-stat {
+.hero-socials {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  gap: 10px;
 }
 
-.hero-stat-number {
-  font-size: clamp(1.3rem, 1.8vw, 1.6rem);
-  font-weight: 800;
-  color: var(--gold);
-  display: block;
-  line-height: 1.2;
+.hero-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 8px;
+  color: #38bdf8;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
 }
 
-.hero-stat-label {
-  font-size: clamp(0.7rem, 0.8vw, 0.78rem);
-  color: var(--text-muted);
-  font-weight: 500;
-  letter-spacing: 0.4px;
-}
-
-.hero-stat-divider {
-  display: block;
-  width: 1px;
-  height: 36px;
-  background: rgba(56, 189, 248, 0.2);
-  flex-shrink: 0;
-  align-self: center;
-}
-
-.hero-image {
-  border-radius: var(--radius-full);
-  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
-  border: 2px solid rgba(56, 189, 248, 0.25);
-  width: 100%;
-  max-width: 420px;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  display: block;
-  margin: 0 auto;
-  position: relative;
-  z-index: 3;
+.hero-socials a:hover {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  color: #0b0f19;
+  transform: translateY(-2px);
 }
 
 .hero-icons-bg,
@@ -335,12 +311,12 @@ h6 {
 }
 
 .hero-icons-fg {
-  z-index: 5;
+  z-index: 1;
 }
 
 #home .container {
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 
 .hero-icon {
@@ -571,6 +547,10 @@ h6 {
   }
 }
 
+/* =========================================
+   BUTTONS
+========================================= */
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -615,6 +595,10 @@ h6 {
   transform: translateY(-2px);
   background: rgba(56, 189, 248, 0.05);
 }
+
+/* =========================================
+   ABOUT
+========================================= */
 
 #about {
   background: var(--bg-charcoal);
@@ -666,139 +650,13 @@ h6 {
 }
 
 /* =========================================
-   SERVICES — RESTORED HORIZONTAL CARD LAYOUT
+   SERVICES
 ========================================= */
 
 #services {
   background: var(--bg-main);
-  padding: 90px 0;
-  position: relative;
-}
-
-.services-layout {
-  display: block;
-  max-width: 860px;
-  margin: 0 auto;
-}
-
-.services-intro-column {
-  display: none;
-}
-
-.services-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 100%;
-  max-width: none;
-  margin: 0;
-}
-
-.service-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.5rem;
-  padding: 1.75rem 2rem;
-  background: var(--bg-card-dark);
-  border: 1px solid #1e293b;
-  border-radius: 5px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
-}
-
-.service-row:hover {
-  border-color: rgba(56, 189, 248, 0.55);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
-  transform: translateY(-2px);
-}
-
-.service-row-top {
-  display: contents;
-}
-
-.service-row-number {
-  flex-shrink: 0;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--gold);
-  color: #090909;
-  font-size: 1.05rem;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 0.15rem;
-}
-
-.service-row-arrow {
-  display: none;
-}
-
-.service-row-content {
-  flex: 1;
-  min-width: 0;
-}
-
-.service-row-heading {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1.25rem;
-  margin-bottom: 0.5rem;
-}
-
-.service-row-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--text-dark);
-  margin: 0;
-  transition: color 0.3s ease;
-}
-
-.service-row:hover .service-row-title {
-  color: var(--gold);
-}
-
-.service-row-icon {
-  flex-shrink: 0;
-  font-size: 1.35rem;
-  color: rgba(56, 189, 248, 0.35);
-  padding-top: 2px;
-  transition: color 0.3s ease;
-}
-
-.service-row:hover .service-row-icon {
-  color: var(--gold);
-}
-
-.service-row-text {
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: var(--text-muted);
-  margin: 0;
-  max-width: none;
-}
-
-.service-row-tags {
-  display: none;
-}
-
-#why-me {
-  background: var(--bg-charcoal);
   padding: 80px 0;
   position: relative;
-}
-
-.why-me-kicker {
-  font-size: clamp(0.75rem, 1vw, 0.9rem);
-  font-weight: 700;
-  color: var(--gold);
-  text-transform: uppercase;
-  letter-spacing: 2.5px;
-  margin-bottom: 0.75rem;
 }
 
 .why-me-card {
@@ -860,6 +718,10 @@ h6 {
   margin: 0;
 }
 
+/* =========================================
+   FAQ
+========================================= */
+
 #faq {
   background: var(--bg-charcoal);
   padding: 80px 0;
@@ -908,7 +770,7 @@ h6 {
   border: none;
   box-shadow: none;
   font-size: 0.95rem;
-  border-radius: var(--radius);
+  border-radius: var(--radius) !important;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -966,6 +828,10 @@ h6 {
   color: var(--gold-hover);
 }
 
+/* =========================================
+   CONTACT
+========================================= */
+
 #contact {
   background: var(--bg-main);
   padding: 80px 0;
@@ -988,24 +854,25 @@ h6 {
 }
 
 .contact-side-title {
-  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
-  font-weight: 700;
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  font-weight: 800;
   color: var(--text-dark);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .contact-side-text {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: var(--text-muted);
-  line-height: 1.7;
-  margin-bottom: 1.5rem;
+  line-height: 1.75;
+  margin-bottom: 2rem;
 }
 
 .contact-details {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
   flex: 1;
 }
 
@@ -1013,13 +880,32 @@ h6 {
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 0.5rem 0;
-  transition: var(--transition);
-  border-bottom: 1px solid #1e293b;
+  padding: 0.9rem 0;
+  text-decoration: none;
+  color: inherit;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+  transition: padding-left 0.3s ease;
 }
 
 .contact-item:last-child {
   border-bottom: none;
+}
+
+a.contact-item {
+  cursor: pointer;
+}
+
+a.contact-item:hover {
+  padding-left: 6px;
+}
+
+a.contact-item:hover .contact-icon-wrapper {
+  background: var(--gold);
+  color: #090909;
+}
+
+.contact-item-static {
+  cursor: default;
 }
 
 .contact-icon-wrapper {
@@ -1034,12 +920,7 @@ h6 {
   border: 1px solid rgba(56, 189, 248, 0.35);
   border-radius: var(--radius);
   font-size: 1rem;
-  transition: var(--transition);
-}
-
-.contact-item:hover .contact-icon-wrapper {
-  background: var(--gold);
-  color: #090909;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 .contact-item-content {
@@ -1052,24 +933,59 @@ h6 {
   font-size: 0.65rem;
   font-weight: 700;
   color: var(--text-muted);
-  text-transform: capitalize;
-  letter-spacing: 0.5px;
-  margin-bottom: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 3px;
 }
 
-.contact-item-content a,
-.contact-item-content span {
+.contact-item-value {
   color: var(--text-dark);
-  text-decoration: none;
   font-size: 0.9rem;
   font-weight: 500;
-  transition: var(--transition);
   word-break: break-word;
   overflow-wrap: anywhere;
 }
 
-.contact-item-content a:hover {
+.contact-socials {
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(56, 189, 248, 0.12);
+}
+
+.contact-socials-label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.contact-socials-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-socials-row a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 8px;
   color: var(--gold);
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.contact-socials-row a:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #0b0f19;
+  transform: translateY(-2px);
 }
 
 .contact-form {
@@ -1078,6 +994,38 @@ h6 {
   border-radius: var(--radius);
   padding: 2rem;
   box-shadow: var(--shadow-sm);
+}
+
+.contact-form-head {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+}
+
+.contact-form-kicker {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.contact-form-title {
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-weight: 800;
+  color: var(--text-dark);
+  margin: 0 0 10px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.contact-form-intro {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin: 0;
 }
 
 .form-row {
@@ -1106,7 +1054,7 @@ h6 {
 
 .contact-form .form-control {
   border: 1px solid #1e293b;
-  border-radius: var(--radius);
+  border-radius: var(--radius) !important;
   padding: 0.8rem 1rem;
   color: var(--text-dark);
   background: var(--bg-main);
@@ -1132,6 +1080,32 @@ h6 {
   min-height: 120px;
   resize: vertical;
   line-height: 1.7;
+  border-radius: var(--radius) !important;
+}
+
+.contact-form select.form-control {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--gold) 50%),
+    linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) calc(50% - 2px),
+    calc(100% - 14px) calc(50% - 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+.contact-form select.form-control option {
+  background: var(--bg-card-dark);
+  color: var(--text-dark);
+}
+
+.contact-form select.form-control option[value=""][disabled] {
+  display: none;
 }
 
 .form-actions {
@@ -1144,6 +1118,22 @@ h6 {
 
 .form-actions .btn {
   width: 100%;
+}
+
+.contact-form .form-actions .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.contact-form .form-actions .btn-primary i {
+  font-size: 0.8rem;
+  transition: transform 0.3s ease;
+}
+
+.contact-form .form-actions .btn-primary:hover i {
+  transform: translateX(4px);
 }
 
 .form-footer-text {
@@ -1233,17 +1223,11 @@ h6 {
   align-items: center;
   justify-content: space-between;
   color: var(--text-dark);
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: capitalize;
   letter-spacing: 2px;
   margin: 0 0 22px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #1e293b;
-}
-
-.footer-accordion-icon {
-  display: none;
 }
 
 .footer-links {
@@ -1351,6 +1335,7 @@ h6 {
   font-size: 0.85rem;
   font-weight: 600;
   width: 100%;
+  border-radius: var(--radius) !important;
 }
 
 .footer-project-btn i {
@@ -1377,6 +1362,10 @@ h6 {
   margin: 0;
   letter-spacing: 0.2px;
 }
+
+/* =========================================
+   WHATSAPP FLOAT
+========================================= */
 
 .whatsapp-float {
   position: fixed;
@@ -1436,10 +1425,15 @@ h6 {
   transform: rotate(-10deg);
 }
 
+/* =========================================
+   FOCUS VISIBLE
+========================================= */
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-textarea:focus-visible {
+textarea:focus-visible,
+select:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 2px;
   border-radius: var(--radius);
@@ -1448,6 +1442,10 @@ textarea:focus-visible {
 :focus:not(:focus-visible) {
   outline: none;
 }
+
+/* =========================================
+   HERO STAGE — LAYERED NEOMORPHIC SHAPES
+========================================= */
 
 .hero-stage {
   position: relative;
@@ -1525,41 +1523,6 @@ textarea:focus-visible {
   box-shadow: none;
   display: block;
   transform: none;
-}
-
-#home .hero-icons-fg {
-  z-index: 1 !important;
-}
-
-#home .hero-icons-bg {
-  z-index: 0 !important;
-}
-
-#home .container {
-  position: relative;
-  z-index: 3 !important;
-}
-
-.btn,
-.btn-primary,
-.btn-outline,
-.navbar .btn-primary,
-.footer-project-btn {
-  border-radius: var(--radius) !important;
-}
-
-.navbar-nav .nav-link {
-  border-radius: var(--radius) !important;
-}
-
-.contact-form .form-control,
-.contact-form textarea.form-control {
-  border-radius: var(--radius) !important;
-}
-
-.faq-accordion .accordion-button,
-.faq-accordion .accordion-item {
-  border-radius: var(--radius) !important;
 }
 
 /* =========================================
@@ -1647,9 +1610,8 @@ textarea:focus-visible {
     font-size: 0.98rem;
   }
 
-  .hero-stats {
+  .hero-socials {
     justify-content: center;
-    gap: 1.5rem !important;
   }
 
   #home .d-flex.flex-wrap.gap-3 {
@@ -1744,10 +1706,6 @@ textarea:focus-visible {
   }
 
   #services {
-    padding: 70px 0;
-  }
-
-  #why-me {
     padding: 60px 0;
   }
 
@@ -1835,21 +1793,14 @@ textarea:focus-visible {
     margin-bottom: 1rem !important;
   }
 
-  .hero-stats {
-    gap: 1.25rem !important;
-    margin-bottom: 1rem !important;
+  .hero-socials {
+    gap: 8px;
   }
 
-  .hero-stat-number {
-    font-size: 1.15rem;
-  }
-
-  .hero-stat-label {
-    font-size: 0.62rem;
-  }
-
-  .hero-stat-divider {
-    display: none;
+  .hero-socials a {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
   }
 
   #home .d-flex.flex-wrap.gap-3 {
@@ -1945,33 +1896,6 @@ textarea:focus-visible {
   }
 
   #services {
-    padding: 55px 0;
-  }
-
-  .service-row {
-    padding: 1.25rem 1.25rem;
-    gap: 1rem;
-  }
-
-  .service-row-number {
-    width: 44px;
-    height: 44px;
-    font-size: 0.95rem;
-  }
-
-  .service-row-title {
-    font-size: 1.1rem;
-  }
-
-  .service-row-icon {
-    font-size: 1.15rem;
-  }
-
-  .service-row-text {
-    font-size: 0.88rem;
-  }
-
-  #why-me {
     padding: 50px 0;
   }
 
@@ -1996,6 +1920,14 @@ textarea:focus-visible {
 
   #contact {
     padding: 50px 0;
+  }
+
+  .contact-side-title {
+    font-size: 1.3rem;
+  }
+
+  .contact-item {
+    padding: 0.75rem 0;
   }
 
   .contact-form {
@@ -2086,8 +2018,7 @@ textarea:focus-visible {
     padding-top: 22px;
   }
 
-  .nav-link,
-  .contact-item a {
+  .nav-link {
     min-height: 44px;
     display: inline-flex;
     align-items: center;
@@ -2118,16 +2049,10 @@ textarea:focus-visible {
     line-height: 1.55;
   }
 
-  .hero-stats {
-    gap: 1rem !important;
-  }
-
-  .hero-stat-number {
-    font-size: 1rem;
-  }
-
-  .hero-stat-label {
-    font-size: 0.56rem;
+  .hero-socials a {
+    width: 34px;
+    height: 34px;
+    font-size: 0.85rem;
   }
 
   #home .hero-stage {
@@ -2164,25 +2089,6 @@ textarea:focus-visible {
     font-size: 0.85rem;
   }
 
-  .service-row {
-    padding: 1rem;
-    gap: 0.85rem;
-  }
-
-  .service-row-number {
-    width: 40px;
-    height: 40px;
-    font-size: 0.9rem;
-  }
-
-  .service-row-title {
-    font-size: 1.02rem;
-  }
-
-  .service-row-text {
-    font-size: 0.85rem;
-  }
-
   .faq-accordion .accordion-button {
     font-size: 0.86rem;
     padding: 0.8rem 0.9rem;
@@ -2210,14 +2116,6 @@ textarea:focus-visible {
 
   .hero-subtitle {
     font-size: 0.78rem;
-  }
-
-  .hero-stat-number {
-    font-size: 0.92rem;
-  }
-
-  .hero-stat-label {
-    font-size: 0.52rem;
   }
 
   .section-title {
@@ -2283,10 +2181,6 @@ textarea:focus-visible {
     font-size: 1.4rem;
   }
 
-  #about .hero-image {
-    display: none;
-  }
-
   .hero-subtitle {
     font-size: 0.85rem;
     margin-bottom: 0.6rem;
@@ -2332,11 +2226,20 @@ textarea:focus-visible {
     scroll-behavior: auto !important;
   }
 
-  .service-row:hover,
   .whatsapp-float:hover,
   .btn:hover,
   .why-me-card:hover,
-  .footer-socials a:hover {
+  .footer-socials a:hover,
+  .hero-socials a:hover,
+  .contact-socials-row a:hover {
+    transform: none !important;
+  }
+
+  .contact-item:hover {
+    padding-left: 0 !important;
+  }
+
+  .contact-form .form-actions .btn-primary:hover i {
     transform: none !important;
   }
 
@@ -2375,7 +2278,6 @@ textarea:focus-visible {
   #home,
   #about,
   #services,
-  #why-me,
   #faq,
   #contact {
     padding: 20px 0 !important;
@@ -2397,14 +2299,14 @@ textarea:focus-visible {
     color: #000000 !important;
   }
 
-  .service-row {
+  .why-me-card {
     border: 1px solid #ddd !important;
     box-shadow: none !important;
     break-inside: avoid;
     page-break-inside: avoid;
   }
 
-  .service-row:hover {
+  .why-me-card:hover {
     transform: none !important;
   }
 
