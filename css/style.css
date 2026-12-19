@@ -986,6 +986,20 @@ a.contact-item:hover .contact-icon-wrapper {
   margin: 0;
 }
 
+/* =========================================
+   HONEYPOT SPAM PROTECTION
+========================================= */
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2324,7 +2338,8 @@ select:focus-visible {
   .whatsapp-float,
   .site-footer,
   .hero-icons-bg,
-  .hero-icons-fg {
+  .hero-icons-fg,
+  .hp-field {
     display: none !important;
   }
 

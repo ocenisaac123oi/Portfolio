@@ -3,7 +3,6 @@ export async function onRequestPost({ request, env }) {
   const done = () => Response.redirect(`${origin}/success`, 303);
 
   try {
-    // Fail loudly if config is missing
     for (const key of ['BREVO_API_KEY', 'BREVO_FROM_EMAIL', 'ADMIN_EMAIL']) {
       if (!env[key]) {
         console.error(`Missing environment variable: ${key}`);
@@ -15,9 +14,10 @@ export async function onRequestPost({ request, env }) {
     const name = (formData.get('name') || '').toString().trim();
     const email = (formData.get('email') || '').toString().trim();
     const phone = (formData.get('phone') || 'Not provided').toString().trim();
+    const subject = (formData.get('subject') || 'Not specified').toString().trim();
     const message = (formData.get('message') || '').toString().trim();
 
-    // Honeypot: silently succeed for bots
+    // Honeypot
     if (formData.get('bot-field')) return done();
 
     if (!name || !email || !message) {
@@ -26,7 +26,7 @@ export async function onRequestPost({ request, env }) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return new Response('Invalid email address', { status: 400 });
     }
-    if (name.length > 100 || message.length > 5000) {
+    if (name.length > 100 || message.length > 5000 || subject.length > 100) {
       return new Response('Input too long', { status: 400 });
     }
 
@@ -38,15 +38,16 @@ export async function onRequestPost({ request, env }) {
         'content-type': 'application/json',
       },
       body: JSON.stringify({
-        sender: { name: 'Ocen Isaac Website', email: env.BREVO_FROM_EMAIL },
+        sender: { name: 'Contact Form', email: env.BREVO_FROM_EMAIL },
         to: [{ email: env.ADMIN_EMAIL, name: 'Ocen Isaac' }],
         replyTo: { email, name },
-        subject: `New Project Inquiry from ${name.replace(/[\r\n]/g, ' ')}`,
+        subject: `New enquiry: ${subject} — from ${name.replace(/[\r\n]/g, ' ')}`,
         htmlContent: `
-          <h2>New Contact Form Submission</h2>
+          <h2>Contact Form Submission</h2>
           <p><strong>Name:</strong> ${escapeHtml(name)}</p>
           <p><strong>Email:</strong> ${escapeHtml(email)}</p>
           <p><strong>Phone:</strong> ${escapeHtml(phone)}</p>
+          <p><strong>Project Type:</strong> ${escapeHtml(subject)}</p>
           <p><strong>Message:</strong></p>
           <p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
         `,
