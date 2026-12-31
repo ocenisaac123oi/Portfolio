@@ -13,8 +13,6 @@ export async function onRequestPost({ request, env }) {
     const formData = await request.formData();
     const name = (formData.get('name') || '').toString().trim();
     const email = (formData.get('email') || '').toString().trim();
-    const phone = (formData.get('phone') || 'Not provided').toString().trim();
-    const subject = (formData.get('subject') || 'Not specified').toString().trim();
     const message = (formData.get('message') || '').toString().trim();
 
     // Honeypot
@@ -26,7 +24,7 @@ export async function onRequestPost({ request, env }) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return new Response('Invalid email address', { status: 400 });
     }
-    if (name.length > 100 || message.length > 5000 || subject.length > 100) {
+    if (name.length > 100 || message.length > 5000) {
       return new Response('Input too long', { status: 400 });
     }
 
@@ -41,13 +39,10 @@ export async function onRequestPost({ request, env }) {
         sender: { name: 'Contact Form', email: env.BREVO_FROM_EMAIL },
         to: [{ email: env.ADMIN_EMAIL, name: 'Ocen Isaac' }],
         replyTo: { email, name },
-        subject: `New enquiry: ${subject} — from ${name.replace(/[\r\n]/g, ' ')}`,
+        subject: `Message from ${name.replace(/[\r\n]/g, ' ')}`,
         htmlContent: `
-          <h2>Contact Form Submission</h2>
           <p><strong>Name:</strong> ${escapeHtml(name)}</p>
           <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-          <p><strong>Phone:</strong> ${escapeHtml(phone)}</p>
-          <p><strong>Project Type:</strong> ${escapeHtml(subject)}</p>
           <p><strong>Message:</strong></p>
           <p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
         `,
