@@ -1,22 +1,22 @@
-/* Success Page — aligned with main site palette (cyan / slate / navy) */
+/* Success Page — aligned with main site palette (black / white / grey) */
 :root {
-  --primary: #38bdf8;
-  --text-dark: #f8fafc;
-  --text-body: #aab3c2;
-  --text-muted: #94a3b8;
-  --text-light: #f8fafc;
-  --brand-blue: #38bdf8;
-  --brand-blue-hover: #7dd3fc;
-  --bg-main: #0b0f19;
-  --bg-charcoal: #0f172a;
-  --bg-card-dark: #111827;
-  --bg-elevated: #1e293b;
-  --footer-bg: #060911;
-  --gold: #38bdf8;
-  --gold-hover: #7dd3fc;
-  --gold-dark: #0ea5e9;
-  --border-card: 1px solid #1e293b;
-  --border-subtle: 1px solid rgba(56, 189, 248, 0.15);
+  --primary: #FFFFFF;
+  --text-dark: #FFFFFF;
+  --text-body: #E4E4E7;
+  --text-muted: #A1A1AA;
+  --text-light: #FFFFFF;
+  --brand-blue: #FFFFFF;
+  --brand-blue-hover: #E5E5E5;
+  --bg-main: #0A0A0A;
+  --bg-charcoal: #111111;
+  --bg-card-dark: #161616;
+  --bg-elevated: #1E1E1E;
+  --footer-bg: #050505;
+  --gold: #FFFFFF;
+  --gold-hover: #E5E5E5;
+  --gold-dark: #D4D4D8;
+  --border-card: 1px solid #262626;
+  --border-subtle: 1px solid rgba(255, 255, 255, 0.12);
   --glass-blur: 18px;
   --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
@@ -58,10 +58,10 @@ body::before {
   top: -50%;
   left: -50%;
   width: 200%;
-  height:200%;
+  height: 200%;
   background:
-    radial-gradient(circle at 30% 20%, rgba(56, 189, 248, 0.05) 0%, transparent 50%),
-    radial-gradient(circle at 70% 80%, rgba(56, 189, 248, 0.035) 0%, transparent 50%);
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.025) 0%, transparent 50%);
   z-index: 0;
   pointer-events: none;
 }
@@ -83,7 +83,7 @@ body::before {
 .success-card:hover {
   transform: translateY(-6px);
   box-shadow: var(--shadow-lg);
-  border-color: rgba(56, 189, 248, 0.4);
+  border-color: rgba(255, 255, 255, 0.28);
 }
 
 .success-card::before {
@@ -117,12 +117,12 @@ body::before {
   margin: 0 auto;
   position: relative;
   animation: pop-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-  box-shadow: 0 8px 30px rgba(56, 189, 248, 0.25);
+  box-shadow: 0 8px 30px rgba(255, 255, 255, 0.22);
 }
 
 .success-icon-inner i {
   font-size: 2.8rem;
-  color: #090909;
+  color: #0A0A0A;
   line-height: 1;
 }
 
@@ -131,7 +131,7 @@ body::before {
   position: absolute;
   inset: -6px;
   border-radius: 50%;
-  border: 2px solid rgba(56, 189, 248, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.30);
   animation: ring-pulse 2.5s ease-out infinite;
 }
 
@@ -140,7 +140,7 @@ body::before {
   position: absolute;
   inset: -6px;
   border-radius: 50%;
-  border: 2px solid rgba(56, 189, 248, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.16);
   animation: ring-pulse 2.5s ease-out 0.5s infinite;
 }
 
@@ -235,16 +235,16 @@ body::before {
 
 .btn-back {
   background: var(--gold);
-  color: #090909;
-  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
+  color: #0A0A0A;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.20);
   font-weight: 700;
 }
 
 .btn-back:hover {
   background: var(--gold-hover);
-  color: #090909;
+  color: #0A0A0A;
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.4);
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.30);
   text-decoration: none;
 }
 
@@ -259,11 +259,11 @@ body::before {
 .btn-whatsapp {
   background: transparent;
   color: var(--gold);
-  border: 2px solid rgba(56, 189, 248, 0.4);
+  border: 2px solid rgba(255, 255, 255, 0.35);
 }
 
 .btn-whatsapp:hover {
-  background: rgba(56, 189, 248, 0.08);
+  background: rgba(255, 255, 255, 0.08);
   color: var(--gold-hover);
   border-color: var(--gold);
   transform: translateY(-2px);
@@ -284,7 +284,7 @@ body::before {
   justify-content: center;
   gap: 0.5rem;
   padding-top: 1rem;
-  border-top: 1px solid #1e293b;
+  border-top: 1px solid #1f1f1f;
   animation: fade-up 0.6s ease 0.6s both;
 }
 
@@ -303,7 +303,7 @@ body::before {
 .btn-whatsapp:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.15);
 }
 
 @media (max-width: 575.98px) {
